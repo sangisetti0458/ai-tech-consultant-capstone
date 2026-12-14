@@ -36,7 +36,7 @@ class Base(DeclarativeBase):
 
 
 def init_db():
-    from app.models import Article
+    from app.models import Article, DocumentChunk, SitemapEntry
 
     Base.metadata.create_all(bind=engine)
 

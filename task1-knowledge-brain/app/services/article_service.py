@@ -5,12 +5,7 @@ from app.models import Article
 
 
 def save_article(db: Session, article_data: dict) -> dict:
-    """
-    Save an article or update its existing database record.
-
-    Articles are uniquely identified by URL.
-    The content hash helps identify changed content.
-    """
+    """Save or update an article without modifying its image records."""
 
     url = article_data["url"]
 
@@ -29,22 +24,23 @@ def save_article(db: Session, article_data: dict) -> dict:
             content_hash=article_data["content_hash"],
             status="active",
         )
-
         db.add(article)
         content_changed = True
-
     else:
         content_changed = (
             article.content_hash != article_data["content_hash"]
         )
-
         article.title = article_data.get("title", "")
         article.text = article_data.get("text", "")
         article.content_hash = article_data["content_hash"]
         article.status = "active"
 
-    db.commit()
-    db.refresh(article)
+    try:
+        db.commit()
+        db.refresh(article)
+    except Exception:
+        db.rollback()
+        raise
 
     return {
         "id": article.id,
@@ -56,8 +52,6 @@ def save_article(db: Session, article_data: dict) -> dict:
 
 
 def get_article(db: Session, article_id: int) -> Article | None:
-    """Retrieve an article by its database ID."""
-
     return db.get(Article, article_id)
 
 
@@ -66,8 +60,6 @@ def list_articles(
     limit: int = 20,
     offset: int = 0,
 ) -> list[Article]:
-    """List active articles with pagination."""
-
     statement = (
         select(Article)
         .where(Article.status == "active")
@@ -75,5 +67,4 @@ def list_articles(
         .offset(offset)
         .limit(limit)
     )
-
     return list(db.scalars(statement).all())

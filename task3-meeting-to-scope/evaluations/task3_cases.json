@@ -1,0 +1,123 @@
+
+[
+  {
+    "id": "TC01",
+    "category": "ecommerce",
+    "transcript": "Client wants an online grocery store with customer registration, product browsing, shopping cart and online payments. An admin dashboard is required.",
+    "expected_requirements": ["registration", "product browsing", "shopping cart", "online payments", "admin dashboard"]
+  },
+  {
+    "id": "TC02",
+    "category": "healthcare",
+    "transcript": "A clinic needs an appointment booking portal. Patients should register, view available doctors, book appointments and receive confirmation notifications.",
+    "expected_requirements": ["patient registration", "doctor availability", "appointment booking", "notifications"]
+  },
+  {
+    "id": "TC03",
+    "category": "education",
+    "transcript": "A college wants a learning management system where teachers upload courses, students enroll, complete lessons and take online tests.",
+    "expected_requirements": ["course upload", "student enrollment", "lessons", "online tests"]
+  },
+  {
+    "id": "TC04",
+    "category": "finance",
+    "transcript": "A finance company needs a loan application portal with customer profiles, document uploads, application status tracking and administrator review.",
+    "expected_requirements": ["customer profiles", "document uploads", "status tracking", "administrator review"]
+  },
+  {
+    "id": "TC05",
+    "category": "travel",
+    "transcript": "A travel agency wants customers to search destinations, compare tour packages, make bookings and receive booking confirmations.",
+    "expected_requirements": ["destination search", "package comparison", "booking", "confirmation"]
+  },
+  {
+    "id": "TC06",
+    "category": "logistics",
+    "transcript": "A logistics company needs shipment creation, driver assignment, live delivery status and proof of delivery.",
+    "expected_requirements": ["shipment creation", "driver assignment", "delivery tracking", "proof of delivery"]
+  },
+  {
+    "id": "TC07",
+    "category": "hr",
+    "transcript": "An HR department wants an employee portal with leave applications, manager approvals, attendance records and employee profiles.",
+    "expected_requirements": ["leave applications", "manager approvals", "attendance", "employee profiles"]
+  },
+  {
+    "id": "TC08",
+    "category": "real_estate",
+    "transcript": "A property company wants property listings, image galleries, search filters, enquiry forms and agent contact details.",
+    "expected_requirements": ["property listings", "image galleries", "search filters", "enquiry forms"]
+  },
+  {
+    "id": "TC09",
+    "category": "food_delivery",
+    "transcript": "A restaurant group needs a food ordering platform with menus, cart, online payment, order status and restaurant management.",
+    "expected_requirements": ["menus", "cart", "online payment", "order status"]
+  },
+  {
+    "id": "TC10",
+    "category": "social",
+    "transcript": "A community platform should allow user profiles, posts, comments, reactions and reporting inappropriate content.",
+    "expected_requirements": ["profiles", "posts", "comments", "reactions", "content reporting"]
+  },
+  {
+    "id": "TC11",
+    "category": "crm",
+    "transcript": "A sales team needs lead creation, customer records, follow-up reminders, sales pipeline stages and performance reports.",
+    "expected_requirements": ["lead creation", "customer records", "reminders", "pipeline stages", "reports"]
+  },
+  {
+    "id": "TC12",
+    "category": "inventory",
+    "transcript": "A warehouse needs inventory tracking, stock adjustments, supplier records, low-stock alerts and inventory reports.",
+    "expected_requirements": ["inventory tracking", "stock adjustments", "supplier records", "low-stock alerts"]
+  },
+  {
+    "id": "TC13",
+    "category": "booking",
+    "transcript": "A salon wants service listings, staff availability, customer bookings, cancellation and appointment reminders.",
+    "expected_requirements": ["service listings", "staff availability", "bookings", "cancellation", "reminders"]
+  },
+  {
+    "id": "TC14",
+    "category": "support",
+    "transcript": "A support team needs a ticketing system with ticket creation, priority assignment, agent allocation, comments and resolution tracking.",
+    "expected_requirements": ["ticket creation", "priority", "agent allocation", "comments", "resolution tracking"]
+  },
+  {
+    "id": "TC15",
+    "category": "events",
+    "transcript": "An event organizer wants event listings, attendee registration, ticket booking, QR check-in and attendance reports.",
+    "expected_requirements": ["event listings", "registration", "ticket booking", "QR check-in"]
+  },
+  {
+    "id": "TC16",
+    "category": "manufacturing",
+    "transcript": "A factory needs production planning, work order creation, material tracking, quality inspection and production reports.",
+    "expected_requirements": ["production planning", "work orders", "material tracking", "quality inspection"]
+  },
+  {
+    "id": "TC17",
+    "category": "nonfunctional",
+    "transcript": "The client requires a web application that supports secure login, role-based access, responsive pages, audit logs and reliable backups.",
+    "expected_requirements": ["secure login", "role-based access", "responsive pages", "audit logs", "backups"]
+  },
+  {
+    "id": "TC18",
+    "category": "mobile",
+    "transcript": "A delivery business wants a mobile application with driver login, assigned deliveries, navigation links, delivery status updates and photo proof.",
+    "expected_requirements": ["driver login", "assigned deliveries", "navigation", "status updates", "photo proof"]
+  },
+  {
+    "id": "TC19",
+    "category": "ambiguous",
+    "transcript": "The client wants a digital platform for business operations. The exact users, workflows, integrations, budget and delivery date have not yet been decided.",
+    "expected_requirements": []
+  },
+  {
+    "id": "TC20",
+    "category": "insufficient",
+    "transcript": "We need a better system for our company. More details will be discussed later.",
+    "expected_requirements": []
+  }
+]

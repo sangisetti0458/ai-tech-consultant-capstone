@@ -1,0 +1,50 @@
+[
+  {
+    "emailId": 1,
+    "originalDraft": "Hello,\n\nThank you for contacting us.\n\nWe have received your request. Our support team will review it and get back to you shortly.\n\nBest regards,\nSupport Team",
+    "approvedDraft": "Hello,\n\nThank you for contacting us.\n\nWe have received your request. Our support team will review it and get back to you shortly.\n\nBest regards,\nSupport Team",
+    "edited": false,
+    "action": "approved",
+    "timestamp": "2026-12-14T07:05:07.166Z"
+  },
+  {
+    "emailId": 2,
+    "originalDraft": "Hello,\n\nThank you for contacting us.\n\nWe have received your request. Our support team will review it and get back to you shortly.\n\nBest regards,\nSupport Team",
+    "approvedDraft": "Hello, we received your request. Our team will review it shortly. Regards, Support Team",
+    "edited": true,
+    "action": "approved",
+    "timestamp": "2026-12-14T07:24:30.749Z"
+  },
+  {
+    "emailId": 3,
+    "originalDraft": "Hello,\n\nThank you for contacting us.\n\nTo cancel your Brilliant Directories website subscription, follow these steps:\n\n1. Log in to your Brilliant Directories Account Dashboard [3].\n2. Click **Payments** in the top navigation menu [3].\n3. Select **Website Plans** from the dropdown menu [3].\n4. Locate the website subscription you wish to cancel and click the **three-dot menu** on the right side of the website plan card [2].\n5. Select **Delete Website** [2, 5].\n6. A confirmation window will appear; verify the correct website name is displayed [2, 5].\n7. If a \"We’d Love to Keep You\" window appears, select **I Still Want to Cancel** to proceed [5].\n8. In the **Cancel Subscription** window, choose when the cancellation should take effect [4, 5]:\n    * **At the end of the billing cycle:** The website remains online until the listed billing date, and no future charges are made [4].\n    * **Immediately:** The website goes offline immediately, and email/connections stop working [4].\n\n**Note:** If you are a member of a directory (rather than the website owner), you can cancel your account by navigating to **Account » Manage Account » Close My Account** in your member dashboard [1].\n\nPlease let us know if you need any further assistance.\n\nBest regards,\nSupport Team",
+    "approvedDraft": "",
+    "edited": true,
+    "action": "rejected",
+    "timestamp": "2026-12-14T07:27:19.839Z"
+  },
+  {
+    "emailId": 1,
+    "originalDraft": "Hello,\n\nThank you for contacting us.\n\nWe have received your request. Our support team will review it and get back to you shortly.\n\nBest regards,\nSupport Team",
+    "approvedDraft": "Hello,\n\nThank you for contacting us.\n\nWe have received your request. Our support team will review it and get back to you shortly.\n\nBest regards,\nSupport Team",
+    "edited": false,
+    "action": "approved",
+    "timestamp": "2026-12-14T11:02:42.493Z"
+  },
+  {
+    "emailId": 3,
+    "originalDraft": "Hello,\n\nThank you for contacting us.\n\nTo cancel your Brilliant Directories website subscription, follow these steps:\n\n1.  Log in to your Brilliant Directories Account Dashboard [3].\n2.  In the top navigation menu, click **Payments** and select **Website Plans** from the dropdown menu [3].\n3.  Locate the website subscription you wish to cancel [2].\n4.  Click the three-dot menu on the right side of the website plan card and select **Delete Website** [2, 5].\n5.  A confirmation window will appear; verify the correct website name is displayed [2, 5].\n6.  If a \"We’d Love to Keep You\" window appears, select **I Still Want to Cancel** to proceed [5].\n7.  In the **Cancel Subscription** window, choose when the cancellation should take effect [4, 5]:\n    *   **At the end of the billing cycle:** The website remains online until the listed billing date, and no future charges are made [4].\n    *   **Immediately:** The website goes offline immediately, and email and connections stop working [4].\n\nPlease note that once a subscription is canceled, it is marked as \"Cancelled\" and the website will be suspended [4]. All add-ons and extra resources are canceled alongside the subscription [4].\n\nPlease let us know if you need any further assistance.\n\nBest regards,\nSupport Team",
+    "approvedDraft": "",
+    "edited": true,
+    "action": "rejected",
+    "timestamp": "2026-12-14T11:27:35.363Z"
+  },
+  {
+    "emailId": 4,
+    "originalDraft": "Hello,\n\nThank you for contacting us.\n\nWe have received your request. Our support team will review it and get back to you shortly.\n\nBest regards,\nSupport Team",
+    "approvedDraft": "Hello,\n\nThank you for contacting us.\n\nWe have received your request. Our support team will review it and get back to you shortly.\n\nBest regards,\nSupport Team",
+    "edited": false,
+    "action": "approved",
+    "timestamp": "2026-12-14T11:29:02.426Z"
+  }
+]

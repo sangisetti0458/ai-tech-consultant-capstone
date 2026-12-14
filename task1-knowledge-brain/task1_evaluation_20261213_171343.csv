@@ -1,0 +1,73 @@
+﻿case_id,question,expected_behavior,actual_status,answer,source_count,source_titles,source_urls,latency_ms,outcome,review_passed,failure_reason
+KB-001,How can I configure payment settings on my website?,supported,error,,0,,,60033.2,ERROR,,timed out
+KB-002,How do I set up a payment gateway?,supported,answered,"To set up a payment gateway on your Brilliant Directories website, follow these steps:
+
+1. **Set Up a Gateway Account:** If you do not already have one, create an account with a supported payment gateway (such as Stripe, PayPal Standard, 2Checkout, PayPal Payments Pro, or Authorize.net) [1]. 
+2. **Navigate to Payment Settings:** In your admin panel, go to **Finance » Payment Settings** [1].
+3. **Select Your Gateway:** Click the **""Add New Payment Gateway""** drop-down menu and choose your desired payment gateway [1].
+4. **Enter Credentials:** Enter your gateway credentials/keys into the admin settings to connect your account (for example, entering your Stripe credentials) [5].",5,Finance » Payment Settings - Setting Up A Payment Gateway | Guide 7. How to Connect Payment Gateway to Process Payments | Signing Up As A Member | Supported Payment Gateways | Setting Up A New Stripe Account,https://support.brilliantdirectories.com/support/solutions/articles/5000673830-finance-payment-settings-setting-up-a-payment-gateway | https://support.brilliantdirectories.com/support/solutions/articles/12000019819-guide-7-how-to-connect-payment-gateway-to-process-payments | https://support.brilliantdirectories.com/support/solutions/articles/5000673889-signing-up-as-a-member | https://support.brilliantdirectories.com/support/solutions/articles/12000006843-supported-payment-gateways | https://support.brilliantdirectories.com/support/solutions/articles/12000078856-setting-up-a-new-stripe-account,49548.08,MANUAL REVIEW REQUIRED,,
+KB-003,How can I configure tax and VAT settings?,supported,error,,0,,,60027.24,ERROR,,timed out
+KB-004,How do I cancel a Brilliant Directories subscription?,supported,answered,"Based on the provided documentation, the steps depend on whether you are canceling your Brilliant Directories website plan subscription or a member's subscription on your directory.
+
+### Canceling a Brilliant Directories Website Subscription
+To access and manage the cancellation of your Brilliant Directories subscription:
+1. Log in to your Brilliant Directories Account Dashboard [1].
+2. Click **Payments** from the top navigation menu [1",5,How to Cancel a Brilliant Directories Subscription | How Do I Cancel Payment Subscriptions - Orders | Changelog - September 2024 | Cancellations from Member's Perspective | Moving an Existing Site to Brilliant Directories.,https://support.brilliantdirectories.com/support/solutions/articles/12000109071-how-to-cancel-a-brilliant-directories-subscription | https://support.brilliantdirectories.com/support/solutions/articles/5000567728-how-do-i-cancel-payment-subscriptions-orders | https://support.brilliantdirectories.com/support/solutions/articles/12000101803-changelog-september-2024 | https://support.brilliantdirectories.com/support/solutions/articles/12000034561-cancellations-from-member-s-perspective | https://support.brilliantdirectories.com/support/solutions/articles/12000071659-moving-an-existing-site-to-brilliant-directories-,26329.4,MANUAL REVIEW REQUIRED,,
+KB-005,How can I access my website email accounts?,supported,error,,0,,,60011.1,ERROR,,timed out
+KB-006,How do I configure general settings?,supported,answered,"To configure your General Settings, follow these steps:
+
+1. **Access General Settings:** In the admin area, navigate to **Settings » General Settings** [2, 3].
+2. **Select a Tab:** Choose the tab you want to configure. Settings are organized into the following tabs [2]:
+   - **General:** Controls basic details such as the website's name, phone number, whether the site is live (or in staging mode), email addresses the site sends to/from, and the email signature [1, 2].
+   - **Brand Images:** Used for uploading your logo and favicon [1, 2].
+   - **Social Media** [2].
+   - **Localization** [2].
+   - **Search** [2].
+   - **Integrations:** Connects your site to external services like Google Analytics, Google Maps, Google reCAPTCHA, and email or login services [1, 4].
+3. **Navigate Sections:** Use the side menu within a tab to jump directly to specific sections, or use the search bar to locate specific settings [2].
+4. **Save Your Changes:** After modifying any setting, use the bar at the bottom to save your changes [4].",5,Guide 2. How to Configure General Settings | Settings » General Settings Tab | Description of each data table under _directory database | Settings » General Settings » Integrations Tab | Settings » Design Settings Index,https://support.brilliantdirectories.com/support/solutions/articles/12000019742-guide-2-how-to-configure-general-settings | https://support.brilliantdirectories.com/support/solutions/articles/12000042195-settings-general-settings-tab | https://support.brilliantdirectories.com/support/solutions/articles/12000085676-description-of-each-data-table-under-directory-database | https://support.brilliantdirectories.com/support/solutions/articles/12000050980-settings-general-settings-integrations-tab | https://support.brilliantdirectories.com/support/solutions/articles/12000043606-settings-design-settings-index,39923.82,MANUAL REVIEW REQUIRED,,
+KB-007,How do I change my website design settings?,supported,answered,"To access and change your website design settings, follow these steps:
+
+1. Navigate to **Settings** > **Design Settings** in your admin panel [2].
+2. Go to the **General** tab [2].
+3. Click on the module you wish to adjust, such as the **Main Design** module, to toggle it open [2].
+4. Adjust your desired design options, which include settings such as:
+   * **Body Font Family** and **Heading Font Family** [2]
+   * **Body Font Size** [2]
+   * **Website Body Width** (e.g., Standard or Extra Wide) [2]
+   * Other customizable areas available within Design Settings, such as Header Design, Logo Designer, Footer Colors, and Main Menu Design [3].
+5. Save your changes.",5,What The Brilliant Directories Support Team Can Help With | Design Settings » Main Design | Settings » Design Settings Index | Settings » Advanced Settings » Global | Optimize Design Settings - Dashboard Installer,https://support.brilliantdirectories.com/support/solutions/articles/5000649876-what-the-brilliant-directories-support-team-can-help-with | https://support.brilliantdirectories.com/support/solutions/articles/12000044545-design-settings-main-design | https://support.brilliantdirectories.com/support/solutions/articles/12000043606-settings-design-settings-index | https://support.brilliantdirectories.com/support/solutions/articles/12000110338-settings-advanced-settings-global | https://support.brilliantdirectories.com/support/solutions/articles/12000109026-optimize-design-settings-dashboard-installer,9307.87,MANUAL REVIEW REQUIRED,,
+KB-008,How can I manage payment gateway settings?,supported,answered,"To manage your payment gateway settings, follow these steps based on the available documentation:
+
+1. **Set Up a Gateway Account:** Ensure you have an active account with a supported payment gateway (such as Stripe, PayPal Standard, 2Checkout, PayPal Payments Pro, or Authorize.net) [1]. 
+2. **Access Payment Settings:** In your admin panel, navigate to **Finance » Payment Settings** to view your list of available gateways [1].
+3. **Add or Select a Gateway:** Click the **""Add New Payment Gateway""** drop-down menu and select your desired payment gateway to connect and configure it [1].
+
+*(Note: The provided documentation only outlines how to navigate to the payment settings and add a gateway; further details on editing existing gateway configurations are not included in the supplied materials [1]).*",5,Finance » Payment Settings - Setting Up A Payment Gateway | Changelog - October 2019 | 11/09/18 - Software Updates | Changelog - August 2019 | Setting Up A New Stripe Account,https://support.brilliantdirectories.com/support/solutions/articles/5000673830-finance-payment-settings-setting-up-a-payment-gateway | https://support.brilliantdirectories.com/support/solutions/articles/12000093692-changelog-october-2019 | https://support.brilliantdirectories.com/support/solutions/articles/12000051289-11-09-18-software-updates | https://support.brilliantdirectories.com/support/solutions/articles/12000093690-changelog-august-2019 | https://support.brilliantdirectories.com/support/solutions/articles/12000078856-setting-up-a-new-stripe-account,23195.11,MANUAL REVIEW REQUIRED,,
+KB-009,How do I configure homepage content?,supported,answered,"To configure the content displayed on your homepage, follow these steps:
+
+1. In the Admin sidebar, navigate to **Settings** » **Design Settings** [2, 4].
+2. Click on the **Homepage** tab [2, 4].
+3. Locate the **Select Content to Display** module/section [2, 4].
+4. Select the content sections you want to stream or show on the homepage layout [2, 3]. Available options include:
+   * **Custom Content** sections (e.g., for welcome text, banners, or custom widgets) [2, 3]
+   * **Streaming Content** (such as Streaming Members, Streaming Featured Members, Streaming Blog Articles, Top Categories, Events Calendar, etc.) [3]
+   * Homepage Hero Divider or About Website / Join Offer [3]
+5. Configure the specific settings available for each chosen content module (such as titles and layout options) [4].
+
+*(Optional)* If you want to make your homepage streaming content full-width, go to **My Content** » **Web Page Builder**, edit the **Homepage**, select the **Page Options** tab on the sidebar, and choose the **Full Screen Page Width** option [5].",5,Settings » Design Settings Index | How to Add Custom Content to the Homepage | Design Settings » Select Content to Display (Stream Content On The Homepage) | Design Settings » Homepage » Select Content to Display » Streaming Blog Articles | How to Enable Full-Width Homepage Content,https://support.brilliantdirectories.com/support/solutions/articles/12000043606-settings-design-settings-index | https://support.brilliantdirectories.com/support/solutions/articles/12000049030-how-to-add-custom-content-to-the-homepage | https://support.brilliantdirectories.com/support/solutions/articles/12000078086-design-settings-select-content-to-display-stream-content-on-the-homepage- | https://support.brilliantdirectories.com/support/solutions/articles/12000100094-design-settings-homepage-select-content-to-display-streaming-blog-articles- | https://support.brilliantdirectories.com/support/solutions/articles/12000079053-how-to-enable-full-width-homepage-content,10588.62,MANUAL REVIEW REQUIRED,,
+KB-010,How do I manage streaming discussions?,supported,insufficient_evidence,I could not find sufficiently relevant documentation to answer this question reliably.,0,,,18604.74,MANUAL REVIEW REQUIRED,,
+KB-011,How can I access finance settings?,supported,answered,"Based on the provided documentation, there are no specific step-by-step instructions detailing how to access a general ""finance settings"" page. 
+
+The documentation does indicate that financial configurations and records are located under the **Finance** section in the Admin menu, which covers areas such as **Payment Settings**, **General Billing**, **Membership Plans**, and **Billing History** [1][3][5]. 
+
+Because the provided documentation does not include full navigation steps for finance settings, the documentation is insufficient to provide a complete guide.",5,02/11/22 - Software Updates | Changelog - March 2022 | Section: Finance | Brilliant Directories Documentation | BD Support | 04/01/22 - Software Updates | Google Analytics 4: Tracking Membership Plan Sign-Ups Using Key Events (Conversions),https://support.brilliantdirectories.com/support/solutions/articles/12000085833-02-11-22-software-updates | https://support.brilliantdirectories.com/support/solutions/articles/12000093722-changelog-march-2022 | https://support.brilliantdirectories.com/support/solutions/12000001520 | https://support.brilliantdirectories.com/support/solutions/articles/12000086839-04-01-22-software-updates | https://support.brilliantdirectories.com/support/solutions/articles/12000101323-google-analytics-4-tracking-membership-plan-sign-ups-using-key-events-conversions-,40703.67,MANUAL REVIEW REQUIRED,,
+KB-012,How do I configure a third-party email application?,supported,error,,0,,,5782.66,ERROR,,HTTP Error 503: Service Unavailable
+KB-013,How do I manage website subscriptions?,supported,error,,0,,,4801.72,ERROR,,HTTP Error 503: Service Unavailable
+KB-014,How can I update my website configuration?,supported,error,,0,,,5086.17,ERROR,,HTTP Error 503: Service Unavailable
+KB-015,How do I configure tax settings for payments?,supported,error,,0,,,4785.4,ERROR,,HTTP Error 503: Service Unavailable
+KB-016,How can I configure satellite communication with Mars?,unsupported,error,,0,,,5032.91,ERROR,,HTTP Error 503: Service Unavailable
+KB-017,How can I build a nuclear reactor using this platform?,unsupported,error,,0,,,4884.52,ERROR,,HTTP Error 503: Service Unavailable
+KB-018,What is the weather forecast on Jupiter?,unsupported,error,,0,,,5340.55,ERROR,,HTTP Error 503: Service Unavailable
+KB-019,How can I obtain a personal bank loan through this platform?,unsupported,error,,0,,,4951.04,ERROR,,HTTP Error 503: Service Unavailable
+KB-020,How do I configure a spacecraft launch system?,unsupported,error,,0,,,4823.12,ERROR,,HTTP Error 503: Service Unavailable

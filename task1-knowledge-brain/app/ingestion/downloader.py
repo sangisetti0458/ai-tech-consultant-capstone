@@ -1,5 +1,7 @@
 import asyncio
 import logging
+from email.utils import parsedate_to_datetime
+from datetime import datetime, timezone
 
 import httpx
 
@@ -11,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 REQUEST_TIMEOUT = 20.0
 MAX_RETRIES = 3
-MAX_CONCURRENT_REQUESTS = 3
+MAX_CONCURRENT_REQUESTS = 5
 
 USER_AGENT = (
     "AI-Tech-Consultant/0.1 "
@@ -24,7 +26,6 @@ class ArticleDownloader:
         self.semaphore = asyncio.Semaphore(
             MAX_CONCURRENT_REQUESTS
         )
-
         self.timeout = httpx.Timeout(REQUEST_TIMEOUT)
 
     async def download_article(
@@ -32,7 +33,6 @@ class ArticleDownloader:
         client: httpx.AsyncClient,
         url: str,
     ) -> dict:
-        """Download and parse one approved help-center article."""
 
         if not validate_article_url(url):
             raise ValueError("URL is outside the approved host.")
@@ -72,31 +72,44 @@ class ArticleDownloader:
                 except httpx.HTTPStatusError as exc:
                     status = exc.response.status_code
 
-                    # Do not retry permanent client errors.
                     if 400 <= status < 500 and status != 429:
-                        logger.warning(
-                            "Article returned HTTP %s: %s",
-                            status,
-                            url,
-                        )
                         raise
 
                     if attempt == MAX_RETRIES - 1:
-                        logger.exception(
-                            "Article download failed: %s",
-                            url,
-                        )
                         raise
 
+                    retry_after = exc.response.headers.get(
+                        "Retry-After"
+                    )
+
                     delay = 2 ** attempt
+
+                    if retry_after:
+                        try:
+                            delay = max(0, min(float(retry_after), 60))
+                        except ValueError:
+                            try:
+                                retry_date = parsedate_to_datetime(
+                                    retry_after
+                                )
+                                delay = max(
+                                    0,
+                                    min(
+                                        (
+                                            retry_date - datetime.now(
+                                                timezone.utc
+                                            )
+                                        ).total_seconds(),
+                                        60,
+                                    ),
+                                )
+                            except (TypeError, ValueError):
+                                pass
+
                     await asyncio.sleep(delay)
 
                 except httpx.TransportError:
                     if attempt == MAX_RETRIES - 1:
-                        logger.exception(
-                            "Network error downloading: %s",
-                            url,
-                        )
                         raise
 
                     await asyncio.sleep(2 ** attempt)
@@ -107,32 +120,35 @@ class ArticleDownloader:
         self,
         urls: list[str],
     ) -> list[dict]:
-        """Download a limited set of articles concurrently."""
 
-        results = []
-
-        headers = {
-            "User-Agent": USER_AGENT,
-        }
+        headers = {"User-Agent": USER_AGENT}
 
         async with httpx.AsyncClient(
             timeout=self.timeout,
             follow_redirects=False,
             headers=headers,
         ) as client:
-            for url in urls:
-                try:
-                    result = await self.download_article(
-                        client,
-                        url,
-                    )
-                    results.append(result)
 
-                except (httpx.HTTPError, ValueError) as exc:
-                    logger.warning(
-                        "Skipping article %s: %s",
-                        url,
-                        exc,
-                    )
+            tasks = [
+                self.download_article(client, url)
+                for url in urls
+            ]
 
-        return results
+            results = await asyncio.gather(
+                *tasks,
+                return_exceptions=True,
+            )
+
+        successful = []
+
+        for url, result in zip(urls, results):
+            if isinstance(result, Exception):
+                logger.warning(
+                    "Skipping article %s: %s",
+                    url,
+                    result,
+                )
+            else:
+                successful.append(result)
+
+        return successful

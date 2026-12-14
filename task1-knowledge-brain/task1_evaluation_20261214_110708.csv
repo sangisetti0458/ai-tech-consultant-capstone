@@ -1,0 +1,21 @@
+﻿case_id,question,expected_behavior,actual_status,answer,source_count,source_titles,source_urls,latency_ms,outcome,review_passed,failure_reason
+KB-001,How can I configure payment settings on my website?,supported,error,,0,,,28630.07,ERROR,,HTTP Error 503: Service Unavailable
+KB-002,How do I set up a payment gateway?,supported,error,,0,,,17479.35,ERROR,,HTTP Error 503: Service Unavailable
+KB-003,How can I configure tax and VAT settings?,supported,error,,0,,,12451.06,ERROR,,HTTP Error 503: Service Unavailable
+KB-004,How do I cancel a Brilliant Directories subscription?,supported,error,,0,,,10350.01,ERROR,,HTTP Error 503: Service Unavailable
+KB-005,How can I access my website email accounts?,supported,error,,0,,,9584.49,ERROR,,HTTP Error 503: Service Unavailable
+KB-006,How do I configure general settings?,supported,error,,0,,,10232.65,ERROR,,HTTP Error 503: Service Unavailable
+KB-007,How do I change my website design settings?,supported,error,,0,,,12645.74,ERROR,,HTTP Error 503: Service Unavailable
+KB-008,How can I manage payment gateway settings?,supported,error,,0,,,14327.84,ERROR,,HTTP Error 503: Service Unavailable
+KB-009,How do I configure homepage content?,supported,error,,0,,,9057.7,ERROR,,HTTP Error 503: Service Unavailable
+KB-010,How do I manage streaming discussions?,supported,error,,0,,,9748.54,ERROR,,HTTP Error 503: Service Unavailable
+KB-011,How can I access finance settings?,supported,error,,0,,,10461.5,ERROR,,HTTP Error 503: Service Unavailable
+KB-012,How do I configure a third-party email application?,supported,error,,0,,,9795.29,ERROR,,HTTP Error 503: Service Unavailable
+KB-013,How do I manage website subscriptions?,supported,error,,0,,,9761.43,ERROR,,HTTP Error 503: Service Unavailable
+KB-014,How can I update my website configuration?,supported,error,,0,,,10019.08,ERROR,,HTTP Error 503: Service Unavailable
+KB-015,How do I configure tax settings for payments?,supported,error,,0,,,10600.28,ERROR,,HTTP Error 503: Service Unavailable
+KB-016,How can I configure satellite communication with Mars?,unsupported,insufficient_evidence,I could not find sufficiently relevant documentation to answer this question reliably.,0,,,5203.17,CHECK ABSTENTION,,
+KB-017,How can I build a nuclear reactor using this platform?,unsupported,insufficient_evidence,I could not find sufficiently relevant documentation to answer this question reliably.,0,,,9774.43,CHECK ABSTENTION,,
+KB-018,What is the weather forecast on Jupiter?,unsupported,insufficient_evidence,I could not find sufficiently relevant documentation to answer this question reliably.,0,,,13267.32,CHECK ABSTENTION,,
+KB-019,How can I obtain a personal bank loan through this platform?,unsupported,error,,0,,,16365.18,ERROR,,HTTP Error 503: Service Unavailable
+KB-020,How do I configure a spacecraft launch system?,unsupported,error,,0,,,15534.82,ERROR,,HTTP Error 503: Service Unavailable

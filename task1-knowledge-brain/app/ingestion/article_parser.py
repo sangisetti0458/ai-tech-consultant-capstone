@@ -1,4 +1,5 @@
 import hashlib
+import json
 
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlparse
@@ -10,13 +11,6 @@ ALLOWED_HOST = "support.brilliantdirectories.com"
 
 
 def extract_article(url: str, html: str) -> dict:
-    """
-    Extract normalized article content from an HTML page.
-
-    This is an initial generic parser. We will refine its selectors
-    after inspecting the actual help-center HTML.
-    """
-
     parsed_url = urlparse(url)
 
     if (
@@ -29,37 +23,24 @@ def extract_article(url: str, html: str) -> dict:
 
     soup = BeautifulSoup(html, "lxml")
 
-    # Remove elements that generally do not contain article content.
     for element in soup.select(
         "script, style, nav, footer, header, noscript"
     ):
         element.decompose()
 
-    # Extract the title.
     title_tag = soup.find("h1") or soup.find("title")
+    title = title_tag.get_text(" ", strip=True) if title_tag else ""
 
-    title = (
-        title_tag.get_text(" ", strip=True)
-        if title_tag
-        else ""
-    )
-
-    # Try common article-content containers.
     content = soup.select_one(
-        "article, "
-        ".article-body, "
-        ".article-content, "
-        ".solution-content, "
-        ".content-body, "
-        "main"
+        "article, .article-body, .article-content, "
+        ".solution-content, .content-body, main"
     )
 
-    # Fall back to the remaining page body if no known container exists.
     if content is None:
         content = soup.body or soup
 
-    # Extract headings and paragraphs in document order.
     sections = []
+    heading_stack = []
 
     for element in content.find_all(
         ["h1", "h2", "h3", "h4", "p", "li"],
@@ -70,48 +51,123 @@ def extract_article(url: str, html: str) -> dict:
         if not text:
             continue
 
-        sections.append(
-            {
+        if element.name.startswith("h"):
+            level = int(element.name[1])
+            heading_stack = [
+                item for item in heading_stack
+                if item[0] < level
+            ]
+            heading_stack.append((level, text))
+
+            sections.append({
                 "type": element.name,
                 "text": text,
-            }
-        )
+                "heading_context": " > ".join(
+                    item[1] for item in heading_stack
+                ),
+            })
+        else:
+            context = " > ".join(
+                item[1] for item in heading_stack
+            )
 
-    # Preserve image references and their available context.
+            sections.append({
+                "type": element.name,
+                "text": text,
+                "heading_context": context,
+            })
+
+    # Preserve headings with the content for retrieval.
+    text_parts = []
+
+    for section in sections:
+        if section["type"].startswith("h"):
+            text_parts.append(
+                f"\n{'#' * int(section['type'][1])} "
+                f"{section['text']}"
+            )
+        else:
+            context = section.get("heading_context", "")
+            prefix = f"[{context}] " if context else ""
+            text_parts.append(prefix + section["text"])
+
+    article_text = "\n".join(text_parts)
+
     images = []
+    seen_urls = set()
 
     for image in content.find_all("img"):
-        src = image.get("src") or image.get("data-src")
+        candidates = [
+            image.get("src"),
+            image.get("data-src"),
+            image.get("data-original"),
+            image.get("data-lazy-src"),
+        ]
 
-        if not src:
-            continue
+        srcset = image.get("srcset") or image.get("data-srcset")
 
-        image_url = urljoin(url, src)
+        if srcset:
+            for item in srcset.split(","):
+                candidate = item.strip().split(" ")[0]
+                if candidate:
+                    candidates.append(candidate)
 
-        if urlparse(image_url).scheme not in {"http", "https"}:
-            continue
+        for candidate in candidates:
+            if not candidate:
+                continue
 
-        images.append(
-            {
+            image_url = urljoin(url, candidate)
+            parsed_image_url = urlparse(image_url)
+
+            if parsed_image_url.scheme not in {"http", "https"}:
+                continue
+
+            if image_url in seen_urls:
+                continue
+
+            seen_urls.add(image_url)
+
+            parent = image.parent
+            caption = ""
+
+            if parent:
+                figure = parent.find_parent("figure")
+
+                if figure:
+                    caption_tag = figure.find("figcaption")
+
+                    if caption_tag:
+                        caption = caption_tag.get_text(
+                            " ", strip=True
+                        )
+
+            images.append({
                 "url": image_url,
                 "alt": image.get("alt", ""),
-                "context": image.parent.get_text(" ", strip=True)
-                if image.parent
-                else "",
-            }
-        )
+                "caption": caption,
+                "context": (
+                    parent.get_text(" ", strip=True)
+                    if parent else ""
+                ),
+            })
 
-    # Build normalized text.
-    text = "\n".join(section["text"] for section in sections)
+    hash_content = {
+        "text": article_text,
+        "images": images,
+    }
 
     content_hash = hashlib.sha256(
-        text.encode("utf-8")
+        json.dumps(
+            hash_content,
+            sort_keys=True,
+            ensure_ascii=False,
+        ).encode("utf-8")
     ).hexdigest()
 
     return {
         "url": url,
         "title": title,
-        "text": text,
+        "text": article_text,
         "sections": sections,
         "images": images,
         "content_hash": content_hash,

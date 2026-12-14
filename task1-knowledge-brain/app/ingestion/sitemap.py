@@ -17,11 +17,10 @@ ALLOWED_HOST = "support.brilliantdirectories.com"
 
 REQUEST_TIMEOUT = 20.0
 MAX_RETRIES = 3
+MAX_SITEMAPS = 100
 
 
 def validate_article_url(url: str) -> bool:
-    """Accept only HTTP(S) URLs from the approved help-center host."""
-
     try:
         parsed = urlparse(url)
 
@@ -31,43 +30,128 @@ def validate_article_url(url: str) -> bool:
             and parsed.username is None
             and parsed.password is None
         )
-
-    except ValueError:
+    except (ValueError, TypeError):
         return False
 
 
-def parse_sitemap(xml_content: str) -> list[str]:
-    """Extract and deduplicate valid URLs from sitemap XML."""
-
+def parse_sitemap_xml(xml_content: str) -> tuple[str, list]:
     try:
         root = ET.fromstring(xml_content)
     except ET.ParseError as exc:
-        raise ValueError("The sitemap contains invalid XML.") from exc
+        raise ValueError("Invalid sitemap XML.") from exc
 
-    urls: set[str] = set()
+    root_type = root.tag.split("}")[-1]
 
-    for element in root.iter():
-        if element.tag.split("}")[-1] != "loc":
+    if root_type not in {"urlset", "sitemapindex"}:
+        raise ValueError("Unsupported sitemap XML format.")
+
+    entries = []
+
+    for element in root:
+        item_type = element.tag.split("}")[-1]
+
+        if item_type not in {"url", "sitemap"}:
             continue
 
-        if not element.text:
-            continue
+        item = {}
 
-        url = element.text.strip()
+        for child in element:
+            tag = child.tag.split("}")[-1]
 
-        if validate_article_url(url):
-            urls.add(url)
+            if tag in {"loc", "lastmod"} and child.text:
+                item[tag] = child.text.strip()
 
-    return sorted(urls)
+        if item.get("loc"):
+            entries.append(item)
+
+    return root_type, entries
 
 
-async def fetch_sitemap(
+def parse_sitemap(xml_content: str) -> list[str]:
+    root_type, entries = parse_sitemap_xml(xml_content)
+
+    if root_type != "urlset":
+        return []
+
+    return sorted({
+        item["loc"]
+        for item in entries
+        if validate_article_url(item["loc"])
+    })
+
+
+def parse_sitemap_manifest(xml_content: str) -> list[dict]:
+    root_type, entries = parse_sitemap_xml(xml_content)
+
+    if root_type != "urlset":
+        return []
+
+    manifest = []
+    seen = set()
+
+    for item in entries:
+        url = item["loc"]
+
+        if validate_article_url(url) and url not in seen:
+            manifest.append({
+                "url": url,
+                "lastmod": item.get("lastmod"),
+            })
+            seen.add(url)
+
+    return manifest
+
+
+async def fetch_xml(
+    client: httpx.AsyncClient,
+    url: str,
+) -> str:
+
+    if not validate_article_url(url):
+        raise ValueError(
+            "Sitemap URL is outside the approved host."
+        )
+
+    for attempt in range(MAX_RETRIES):
+        try:
+            response = await client.get(url)
+            response.raise_for_status()
+
+            return response.text
+
+        except httpx.HTTPStatusError as exc:
+            status_code = exc.response.status_code
+
+            if (
+                400 <= status_code < 500
+                and status_code != 429
+            ):
+                raise
+
+            if attempt == MAX_RETRIES - 1:
+                raise
+
+            await asyncio.sleep(2 ** attempt)
+
+        except httpx.TransportError:
+            if attempt == MAX_RETRIES - 1:
+                raise
+
+            await asyncio.sleep(2 ** attempt)
+
+    raise RuntimeError("Unable to fetch sitemap.")
+
+
+async def fetch_sitemap_manifest(
     sitemap_url: str = SITEMAP_URL,
-) -> list[str]:
-    """Fetch the sitemap with timeouts and bounded retries."""
+) -> list[dict]:
 
     if not validate_article_url(sitemap_url):
-        raise ValueError("The sitemap URL is not an approved URL.")
+        raise ValueError("Invalid sitemap URL.")
+
+    manifest = []
+    visited = set()
+    pending = [sitemap_url]
 
     timeout = httpx.Timeout(REQUEST_TIMEOUT)
 
@@ -75,27 +159,92 @@ async def fetch_sitemap(
         timeout=timeout,
         follow_redirects=False,
         headers={
-            "User-Agent": "AI-Tech-Consultant/0.1 (educational project)"
+            "User-Agent": "AI-Tech-Consultant/0.1"
         },
     ) as client:
 
-        for attempt in range(MAX_RETRIES):
-            try:
-                response = await client.get(sitemap_url)
-                response.raise_for_status()
+        while pending:
 
-                urls = parse_sitemap(response.text)
+            current_url = pending.pop(0)
 
-                logger.info("Discovered %s URLs", len(urls))
+            if current_url in visited:
+                continue
 
-                return urls
+            if len(visited) >= MAX_SITEMAPS:
+                raise RuntimeError(
+                    "Maximum sitemap limit exceeded."
+                )
 
-            except (httpx.HTTPError, ValueError):
-                if attempt == MAX_RETRIES - 1:
-                    logger.exception("Failed to fetch sitemap")
-                    raise
+            visited.add(current_url)
 
-                delay = 2 ** attempt
-                await asyncio.sleep(delay)
+            xml_content = await fetch_xml(
+                client,
+                current_url,
+            )
 
-    return []
+            root_type, entries = parse_sitemap_xml(
+                xml_content
+            )
+
+            if root_type == "sitemapindex":
+
+                for item in entries:
+                    child_url = item["loc"]
+
+                    if not validate_article_url(child_url):
+                        logger.warning(
+                            "Skipping external sitemap: %s",
+                            child_url,
+                        )
+                        continue
+
+                    if child_url not in visited:
+                        pending.append(child_url)
+
+            elif root_type == "urlset":
+
+                for item in entries:
+                    article_url = item["loc"]
+
+                    if validate_article_url(article_url):
+                        manifest.append({
+                            "url": article_url,
+                            "lastmod": item.get("lastmod"),
+                        })
+
+    # Remove duplicate article URLs.
+    unique_manifest = {}
+
+    for item in manifest:
+        unique_manifest[item["url"]] = item
+
+    result = sorted(
+        unique_manifest.values(),
+        key=lambda item: item["url"],
+    )
+
+    if not result:
+        raise RuntimeError(
+            "Sitemap returned no valid article URLs."
+        )
+
+    logger.info(
+        "Recursive sitemap discovered %s articles.",
+        len(result),
+    )
+
+    return result
+
+
+async def fetch_sitemap(
+    sitemap_url: str = SITEMAP_URL,
+) -> list[str]:
+
+    manifest = await fetch_sitemap_manifest(
+        sitemap_url=sitemap_url
+    )
+
+    return [
+        item["url"]
+        for item in manifest
+    ]
